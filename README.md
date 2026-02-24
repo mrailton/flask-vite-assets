@@ -7,6 +7,7 @@ A Flask extension that seamlessly integrates [Vite](https://vitejs.dev/) asset m
 - 🔥 **Hot Module Replacement (HMR)** in development via the Vite dev server
 - 📦 **Manifest-based asset fingerprinting** in production
 - 🎨 **Automatic CSS injection** from the Vite manifest
+- ⚡ **Cache-busting `url_for`** — static file URLs automatically gain a `?v=<mtime>` parameter so browsers always pick up the latest file after a deployment
 - 🔌 **Flask extension pattern** with `init_app` support
 - 🧩 **Zero-config defaults** with full configurability
 - 🐍 **Typed** — ships with `py.typed`
@@ -58,6 +59,10 @@ ViteAssets(app)
     <!-- Injects <link> + <script> tags from the Vite manifest in production,
          or a <script> tag pointing at the Vite dev server in development -->
     {{ vite_asset("js/main.js") }}
+
+    <!-- Cache-busting url_for: appends ?v=<mtime> to static file URLs so
+         browsers always fetch the latest file after a deployment -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/extra.css') }}">
 </head>
 <body>
     ...
